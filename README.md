@@ -1,7 +1,10 @@
 # Embedded-OS-Final-Project
 
 ### This repository contains all necessary files for functionality of the Flight Data Recorder Final Project in Wokwi, including diagram.json, libraries.txt, sketch.ino, and wokwi-project.txt.
-### Additionally, the PowerPoint, Demo Video, and Final Report (in both PDF and .docx format) are included and named accordingly. An explanation for what happens in the video can be found in the YouTube description or below.
+### Additionally, the PowerPoint, Demo Video, and Final Report (in both PDF and .docx format) are included and named accordingly. The Google Slides version of the presentation is recommended at:
+https://docs.google.com/presentation/d/1t2Bkr2-HLs8g5GHk0udio2ipcOGWYUCjgZ-P8zFlBtM/edit?pli=1&slide=id.h21c9b5c0ecd80062_0_0#slide=id.h21c9b5c0ecd80062_0_0
+### An explanation for what happens in the video can be found in the YouTube description or below:
+https://www.youtube.com/watch?v=0ypB3RadyrE
 
 
 ## Demo video explanation:
