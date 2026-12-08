@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 19.2, "left": 4.84, "attrs": {} },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": -112.82,
+      "left": 50.08,
+      "rotate": 180,
+      "attrs": {
+        "accelX": "0",
+        "accelY": "0",
+        "accelZ": "1",
+        "rotationX": "0",
+        "rotationY": "0",
+        "rotationZ": "0"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": 130.8,
+      "left": -188.2,
+      "attrs": { "color": "green", "label": "NORMAL" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rGreen",
+      "top": 196.8,
+      "left": -221.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "yellow",
+      "top": 130.8,
+      "left": -130.6,
+      "attrs": { "color": "yellow", "label": "WARNING" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rYellow",
+      "top": 196.8,
+      "left": -163.75,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "red",
+      "top": 130.8,
+      "left": -73,
+      "attrs": { "color": "red", "label": "CRITICAL" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rRed",
+      "top": 196.8,
+      "left": -106.15,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 44.6,
+      "left": -172.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -132.3,
+      "left": -58.1,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc2",
+      "top": -132.3,
+      "left": -134.9,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp1",
+      "top": -94.84,
+      "left": 129.06,
+      "rotate": 90,
+      "attrs": { "temperature": "85", "pressure": "110000" }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "sd1",
+      "top": 124.37,
+      "left": 167.53,
+      "rotate": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -112.8,
+      "left": -228.6,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:21", "imu:SDA", "blue", [] ],
+    [ "esp:22", "imu:SCL", "#8f4814", [] ],
+    [ "esp:3V3", "imu:VCC", "red", [ "v-10.4", "h43.47" ] ],
+    [ "esp:25", "green:A", "green", [ "v-0.8", "h-158.21", "v38.4" ] ],
+    [ "green:C", "rGreen:1", "green", [] ],
+    [ "esp:26", "yellow:A", "gold", [ "h-100.61", "v28" ] ],
+    [ "yellow:C", "rYellow:1", "gold", [] ],
+    [ "esp:27", "red:A", "red", [ "h-43.01", "v18.4" ] ],
+    [ "red:C", "rRed:1", "red", [] ],
+    [ "esp:GND.1", "rRed:2", "black", [ "h-14.21", "v56.8" ] ],
+    [ "rRed:2", "rYellow:2", "black", [ "h0" ] ],
+    [ "rYellow:2", "rGreen:2", "black", [ "h-19.2", "v18" ] ],
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu:GND", "esp:GND.2", "black", [ "v86.4", "h196.68" ] ],
+    [ "esp:21", "bmp1:SDA", "blue", [ "h0" ] ],
+    [ "esp:22", "bmp1:SCL", "#8f4814", [ "h0" ] ],
+    [ "bmp1:VCC", "esp:3V3", "red", [ "v76.8", "h-187.39" ] ],
+    [ "bmp1:GND", "esp:GND.2", "black", [ "v67.2", "h-0.19" ] ],
+    [ "ntc1:VCC", "esp:3V3", "red", [ "v67.2", "h4.61" ] ],
+    [ "ntc1:GND", "esp:GND.2", "black", [ "v57.6", "h67.2" ] ],
+    [ "ntc2:GND", "esp:GND.2", "black", [ "v57.6", "h86.4" ] ],
+    [ "ntc2:VCC", "esp:3V3", "red", [ "v67.2", "h81.41" ] ],
+    [ "ntc2:OUT", "esp:35", "green", [ "v0" ] ],
+    [ "ntc1:OUT", "esp:34", "green", [ "v0" ] ],
+    [ "esp:13", "btn1:2.r", "gray", [ "h-23.81", "v-106.4" ] ],
+    [ "btn1:1.r", "esp:GND.2", "black", [ "v-28.8", "h206.56" ] ],
+    [ "esp:33", "bz1:2", "violet", [ "h0" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v38.4", "h96", "v19.2", "h201.6" ] ],
+    [ "sd1:GND", "esp:GND.2", "black", [ "h-28.8", "v-144.11", "h-24.04" ] ],
+    [ "esp:5", "sd1:CS", "white", [ "h0" ] ],
+    [ "sd1:DI", "esp:23", "white", [ "h-38.4", "v-86.31" ] ],
+    [ "sd1:VCC", "esp:3V3", "red", [ "h-19.2", "v-115.34", "h-148.99" ] ],
+    [ "sd1:SCK", "esp:18", "white", [ "h-48", "v-38.39" ] ],
+    [ "sd1:DO", "esp:19", "white", [ "h-57.6", "v-66.51" ] ]
+  ],
+  "dependencies": {}
+}

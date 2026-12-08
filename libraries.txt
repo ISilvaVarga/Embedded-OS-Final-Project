@@ -1,0 +1,9 @@
+# Wokwi Library List
+# See https://docs.wokwi.com/guides/libraries
+
+# Automatically added based on includes:
+SD
+
+Adafruit MPU6050
+Adafruit Unified Sensor
+Adafruit BMP085 Library
